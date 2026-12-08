@@ -1,20 +1,70 @@
 const slides = [
 	{
-		"image":"slide1.jpg",
+		"image":"assets/images/slideshow/slide1.jpg",
 		"tagLine":"Impressions tous formats <span>en boutique et en ligne</span>"
 	},
 	{
-		"image":"slide2.jpg",
-		"tagLine":"Tirages haute définition grand format <span>pour vos bureaux et events</span>"
+		"image":"assets/images/slideshow/slide2.jpg",
+		"tagLine":"Tirages haute définition grand format<span>pour vos bureaux et events</span>"
 	},
 	{
-		"image":"slide3.jpg",
+		"image":"assets/images/slideshow/slide3.jpg",
 		"tagLine":"Grand choix de couleurs <span>de CMJN aux pantones</span>"
 	},
 	{
-		"image":"slide4.png",
+		"image":"assets/images/slideshow/slide4.png",
 		"tagLine":"Autocollants <span>avec découpe laser sur mesure</span>"
 	}
 ]
 
+let i = 0;
+
 const banner = document.getElementById('banner');
+const bannerImg = document.querySelector('.banner-img')
+const imageBanner = document.createElement('img');
+imageBanner.src = slides[0].image;
+const tagLine = document.createElement('p')
+tagLine.innerHTML = slides[0].tagLine
+
+const dots = document.querySelector('.dots')
+
+bannerImg.appendChild(imageBanner)
+bannerImg.appendChild(tagLine)
+
+
+const left = document.querySelector('.left');
+const right = document.querySelector('.right');
+
+function updateSelectedDot() {
+  document.querySelectorAll('.dot').forEach((dot, index) => {
+    dot.classList.toggle('dot_selected', index === i);
+  });
+}
+
+left.addEventListener('click', () => {
+	i = (i - 1 + slides.length) % slides.length;
+ 	imageBanner.src = slides[i].image;
+ 	tagLine.innerHTML = slides[i].tagLine;
+ 	 updateSelectedDot(i)
+})
+
+right.addEventListener('click', () => {
+	i = (i + 1) % slides.length;
+  	imageBanner.src = slides[i].image;
+	tagLine.innerHTML = slides[i].tagLine;
+	updateSelectedDot(i)
+})
+
+
+
+slides.forEach((_, index) => {
+  const dot = document.createElement('span');
+  dot.classList.add('dot');
+
+  if (index === i) {
+    dot.classList.add('dot_selected');
+  } 
+
+  dots.appendChild(dot);
+});
+

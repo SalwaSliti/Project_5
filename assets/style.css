@@ -53,9 +53,6 @@ table {
 	border-collapse: collapse;
 	border-spacing: 0;
 }
-body {
-
-}
 section {
 	margin-block: 6em;
 }
@@ -107,14 +104,13 @@ header {
 #banner {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
 	justify-content: center;
 	width: 100%;
 	min-height: 470px;
 	position: relative;
 }
-.banner-img {
-	position: absolute;
+.banner-img img {
+	display: block;
 	width: 100%;
 	height: 100%;
 	z-index: -1;
@@ -123,22 +119,22 @@ header {
 }
 /* Code CSS en prévision de l'ajout d'un carousel pour la bannière */
 /* Gestion des fleches du carrousel */
-#banner .arrows {
-	position: absolute;
-	bottom: 270px;
-}
 #banner .left {
 	position: absolute;
-	right: 620px;
+	left: 4%;
+	top: 43%;	
 }
 #banner .right {
 	position: absolute;
-	left: 620px;
+	right: 5%;
+	top: 40%;
 }
 /* Gestion des points du carrousel */
 .dots {
 	position: absolute;
-	bottom: 40px;
+	bottom: 10%;
+	left: 47%;
+	
 	display: flex;
 }
 .dot {
@@ -147,7 +143,7 @@ header {
 	height: 13px;
 	background-color: #ffffff00;
 	border: 3px solid #fff;
-	border-radius: 100%;
+	border-radius: 13px;
 	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);;
 }
 .dot_selected {
@@ -155,6 +151,10 @@ header {
 }
 /* Fin du code CSS pour le carousel */
 #banner p {
+	position: absolute;
+	left: 49%;
+	top: 50%;
+	transform: translate(-50%, -50%);
 	font-family: 'Roboto Slab', sans-serif;
 	font-weight: 900;
 	font-size: 50px;
@@ -162,6 +162,7 @@ header {
 	color: white;
 	text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 	text-align: center;
+	white-space: nowrap;
 }
 #banner span {
 	display: block;
