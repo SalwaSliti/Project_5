@@ -16,3 +16,5 @@ const slides = [
 		"tagLine":"Autocollants <span>avec découpe laser sur mesure</span>"
 	}
 ]
+
+const banner = document.getElementById('banner');
