@@ -38,9 +38,14 @@ const right = document.querySelector('.right');
 //fonction qui fait correspondre le dot blanc avec l'index
 function updateSelectedDot() {
   document.querySelectorAll('.dot').forEach((dot, index) => {
-    dot.classList.toggle('dot_selected', index === i);
+    if (index === i) {
+      dot.classList.add('dot_selected');
+    } else {
+      dot.classList.remove('dot_selected');
+    }
   });
 }
+
 
 
 //Création des dots
@@ -58,14 +63,22 @@ slides.forEach((_, index) => {
 
 //événement au clic
 left.addEventListener('click', () => {
-	i = (i - 1 + slides.length) % slides.length;
+	 if (i > 0) {
+    i--;
+  } else {
+    i = slides.length - 1;
+  }
  	imageBanner.src = slides[i].image;
  	tagLine.innerHTML = slides[i].tagLine;
  	 updateSelectedDot()
 });
 
 right.addEventListener('click', () => {
-	i = (i + 1) % slides.length;
+	if (i < slides.length - 1) {
+    i++;
+  } else {
+    i = 0;
+  }
   	imageBanner.src = slides[i].image;
 	tagLine.innerHTML = slides[i].tagLine;
 	updateSelectedDot()
