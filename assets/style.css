@@ -133,8 +133,7 @@ header {
 .dots {
 	position: absolute;
 	bottom: 10%;
-	left: 47%;
-	
+	left: 47%;	
 	display: flex;
 }
 .dot {

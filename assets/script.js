@@ -35,28 +35,15 @@ bannerImg.appendChild(tagLine)
 const left = document.querySelector('.left');
 const right = document.querySelector('.right');
 
+//fonction qui fait correspondre le dot blanc avec l'index
 function updateSelectedDot() {
   document.querySelectorAll('.dot').forEach((dot, index) => {
     dot.classList.toggle('dot_selected', index === i);
   });
 }
 
-left.addEventListener('click', () => {
-	i = (i - 1 + slides.length) % slides.length;
- 	imageBanner.src = slides[i].image;
- 	tagLine.innerHTML = slides[i].tagLine;
- 	 updateSelectedDot(i)
-})
 
-right.addEventListener('click', () => {
-	i = (i + 1) % slides.length;
-  	imageBanner.src = slides[i].image;
-	tagLine.innerHTML = slides[i].tagLine;
-	updateSelectedDot(i)
-})
-
-
-
+//Création des dots
 slides.forEach((_, index) => {
   const dot = document.createElement('span');
   dot.classList.add('dot');
@@ -67,4 +54,23 @@ slides.forEach((_, index) => {
 
   dots.appendChild(dot);
 });
+
+
+//événement au clic
+left.addEventListener('click', () => {
+	i = (i - 1 + slides.length) % slides.length;
+ 	imageBanner.src = slides[i].image;
+ 	tagLine.innerHTML = slides[i].tagLine;
+ 	 updateSelectedDot()
+});
+
+right.addEventListener('click', () => {
+	i = (i + 1) % slides.length;
+  	imageBanner.src = slides[i].image;
+	tagLine.innerHTML = slides[i].tagLine;
+	updateSelectedDot()
+});
+
+
+
 
