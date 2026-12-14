@@ -83,7 +83,3 @@ right.addEventListener('click', () => {
 	tagLine.innerHTML = slides[i].tagLine;
 	updateSelectedDot()
 });
-
-
-
-
